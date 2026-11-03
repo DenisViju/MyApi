@@ -1,6 +1,6 @@
-import type {Produs} from "../types/Produs"
+import type { Produs, ProdusCreate } from "../types/Produs"
 import type { PagedResult } from '../types/PagedResult'
-import type {ProdusFiltru} from '../types/ProdusFiltru'
+import type { ProdusFiltru } from '../types/ProdusFiltru'
 import { ApiError } from "./ApiError"
 
 const API_URL = import.meta.env.VITE_API_URL
@@ -9,7 +9,7 @@ export async function getProducts(
     page: number,
     pageSize: number,
     filtru: ProdusFiltru
-):Promise<PagedResult<Produs>> {
+): Promise<PagedResult<Produs>> {
     const params = new URLSearchParams({
         page: page.toString(),
         pageSize: pageSize.toString()
@@ -23,13 +23,13 @@ export async function getProducts(
 
     const response = await fetch(
         `${API_URL}/api/Produse?${params}`)
-    
 
-    if(!response.ok) {       
+
+    if (!response.ok) {
         const problemDetails = await response.json()
 
         throw new ApiError(
-            response.status, 
+            response.status,
             problemDetails.title ?? 'A aparut o eroare')
     }
 
@@ -38,11 +38,11 @@ export async function getProducts(
 
 export async function getProduct(
     id: number
-):Promise<Produs> {
+): Promise<Produs> {
     const response = await fetch(
         `${API_URL}/api/Produse/${id}`
     )
-    if(!response.ok) {
+    if (!response.ok) {
         const problemDetails = await response.json()
 
         throw new ApiError(
@@ -52,3 +52,81 @@ export async function getProduct(
     }
     return response.json()
 }
+
+export async function createProduct(
+    produsNou: ProdusCreate,
+    accessToken: string,
+): Promise<Produs> {
+
+    const response = await fetch(`${API_URL}/api/Produse`, {
+        method: 'POST',
+        headers: {
+            'Content-Type': 'application/json',
+            Authorization: `Bearer ${accessToken}`,
+        },
+        body: JSON.stringify(produsNou),
+    })
+
+    if (!response.ok) {
+        const problemDetails = await response.json()
+
+        throw new ApiError(
+            response.status,
+            problemDetails.title ?? 'Produsul nu a putut fi creat'
+        )
+    }
+
+    return response.json()
+}
+
+export async function updateProduct(
+    id: number,
+    produsActualizat: ProdusUpdate,
+    accessToken: string,
+): Promise<Produs> {
+
+    const response = await fetch(`${API_URL}/api/Produse/${id}`, {
+        method: 'PUT',
+        headers: {
+            'Content-Type': 'application/json',
+            Authorization: `Bearer ${accessToken}`,
+        },
+        body: JSON.stringify(produsActualizat),
+    })
+
+    if (!response.ok) {
+        const problemDetails = await response.json()
+
+        throw new ApiError(
+            response.status,
+            problemDetails.title ?? 'Produsul nu a putut fi actualizat'
+        )
+    }
+
+    return response.json()
+}
+
+export async function deleteProduct(
+    id: number,
+    accessToken: string,
+): Promise<void> {
+
+    const response = await fetch(`${API_URL}/api/Produse/${id}`, {
+        method: 'DELETE',
+        headers: {
+            Authorization: `Bearer ${accessToken}`,
+        },
+    })
+
+    if (!response.ok) {
+        const problemDetails = await response.json()
+
+        throw new ApiError(
+            response.status,
+            problemDetails.title ?? 'Produsul nu a putut fi șters'
+        )
+    }
+}
+
+
+

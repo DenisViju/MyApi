@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom'
 import { useCart } from '../context/CartContext'
 import { useAuth } from '../context/AuthContext'
+import './Navbar.css'
 
 function Navbar() {
   const { items } = useCart()
@@ -12,29 +13,56 @@ function Navbar() {
   )
 
   return (
-    <header>
-      <Link to="/">Magazin Online</Link>
+    <header className="navbar">
+      <div className="navbar-inner">
 
-      <nav aria-label="Navigare principala">
-        <Link to="/">Acasa</Link>
-        <Link to="/products">Produse</Link>
-      </nav>
+        <Link to="/" className="navbar-logo">
+          Magazin Online
+        </Link>
 
-        {user ?  (
-            <>
-                <Link to="/profile">Profilul meu</Link>
-                <span>Salut, {user.username}</span>
-                
+        <nav
+          className="navbar-navigation"
+          aria-label="Navigare principala"
+        >
+          <Link to="/">Acasa</Link>
+          <Link to="/products">Produse</Link>
+        </nav>
 
-                <button type="button" onClick={delogheaza}> 
-                    Deconectare
-                </button>
-                
-            </>
-        ) : (
-            <Link to="/login">Autentificare</Link>
-        )}
-      <Link to="/cart">Cos ({numarProduseInCos})</Link>
+        <div className="navbar-actions">
+          {user ? (
+            <div className="navbar-account">
+              <Link to="/profile" className="navbar-profile">
+                Profilul meu
+              </Link>
+
+              <span className="navbar-greeting">
+                Salut, {user.username}
+              </span>
+
+              <button
+                type="button"
+                onClick={delogheaza}
+                className="navbar-logout"
+              >
+                Deconectare
+              </button>
+            </div>
+          ) : (
+            <Link to="/login" className="navbar-login">
+              Autentificare
+            </Link>
+          )}
+
+          <Link to="/cart" className="navbar-cart">
+            <span aria-hidden="true">🛒</span>
+            <span>Cos</span>
+            <span className="navbar-cart-count">
+              {numarProduseInCos}
+            </span>
+          </Link>
+        </div>
+
+      </div>
     </header>
   )
 }

@@ -79,7 +79,7 @@ namespace MyApi.Controllers
             return CreatedAtAction(nameof(ObtineProdus), new { id = produsDto.Id },produsDto );
         }
 
-        [Authorize]
+        [Authorize(Roles = "Admin")]
         [HttpPut("{id}")]
         public async Task<ActionResult<ProdusDto>> ActualizeazaProdus
             (int id, [FromBody] ProdusUpdateDto produsUpdateDto, CancellationToken cancellationToken)
@@ -99,6 +99,7 @@ namespace MyApi.Controllers
              
         }
 
+        [Authorize(Roles = "Admin")]
         [HttpDelete("{id}")]
         public async Task<IActionResult> StergeProdus(int id, CancellationToken cancellationToken) 
         {
