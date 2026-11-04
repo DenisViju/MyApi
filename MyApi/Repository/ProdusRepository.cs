@@ -140,6 +140,7 @@ namespace MyApi.Repository
             produs.Nume = produsActualizat.Nume;
             produs.Pret = produsActualizat.Pret;
             produs.Stoc = produsActualizat.Stoc;
+            produs.Descriere = produsActualizat.Descriere;
             produs.CategorieId = produsActualizat.CategorieId;
 
             await context.SaveChangesAsync(cancellationToken);
@@ -161,6 +162,13 @@ namespace MyApi.Repository
 
             return true;
 
+        }
+
+        public async Task<bool> AreElementeComandaAsync(int produsId, CancellationToken cancellationToken)
+        {
+            return await context.ElementeComanda
+                .AsNoTracking()
+                .AnyAsync(element => element.ProdusId == produsId, cancellationToken);
         }
 
         public async Task<Categorie?> GasesteCategorieAsync(int id, CancellationToken cancellationToken)

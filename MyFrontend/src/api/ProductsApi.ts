@@ -1,4 +1,4 @@
-import type { Produs, ProdusCreate } from "../types/Produs"
+import type { Produs, ProdusCreate, ProdusUpdate } from "../types/Produs"
 import type { PagedResult } from '../types/PagedResult'
 import type { ProdusFiltru } from '../types/ProdusFiltru'
 import { ApiError } from "./ApiError"

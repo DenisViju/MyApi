@@ -144,7 +144,26 @@ namespace MyApi.Services
                     "Produsul nu exista",
                     ResultErrorType.NotFound);
             }
-            bool sters = await repository.StergeProdusAsync(id, cancellationToken);
+
+            bool esteInComenzi = await repository.AreElementeComandaAsync(id, cancellationToken);
+            if (esteInComenzi)
+            {
+                return Result<bool>.Fail(
+                    "Produsul nu poate fi sters deoarece apare in comenzi existente.",
+                    ResultErrorType.Conflict);
+            }
+
+            bool sters;
+            try
+            {
+                sters = await repository.StergeProdusAsync(id, cancellationToken);
+            }
+            catch (DbUpdateException)
+            {
+                return Result<bool>.Fail(
+                    "Produsul nu poate fi sters deoarece este folosit de o comanda.",
+                    ResultErrorType.Conflict);
+            }
             
             return Result<bool>.Ok(sters);  
 

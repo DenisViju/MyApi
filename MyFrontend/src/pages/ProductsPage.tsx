@@ -6,6 +6,7 @@ import type { Categorie } from '../types/Categorie'
 import ProductGrid from '../components/ProductGrid'
 import { getCategories } from '../api/CategoriesApi'
 import Pagination from '../components/Pagination'
+import ProductSearch from '../components/ProductSearch'
 import './ProductsPage.css'
 
 
@@ -19,8 +20,6 @@ function ProductsPage() {
   const [totalPages, setTotalPages] = useState(0)
 
   const [filtru, setFiltru] = useState<ProdusFiltru>({})
-  const [inputNume, setInputNume] = useState('')
-
   const [categorieId, setCategorieId] = useState('')
   const [pretMinim, setPretMinim] = useState('')
   const [pretMaxim, setPretMaxim] = useState('')
@@ -68,9 +67,7 @@ function ProductsPage() {
     loadCategories()
   }, [])
 
-function cautaProduse() {
-  const nume = inputNume.trim()
-
+function cautaProduse(nume: string) {
   setFiltru(prev => ({
     ...prev,
     nume: nume === '' ? undefined : nume
@@ -147,26 +144,7 @@ function reseteazaFiltre() {
         <header className='products-header'>
             <h1>Produse</h1>
 
-            <div className='product-search'>
-                <input
-                    type="text"
-                    value={inputNume}
-                    onChange={(event) => setInputNume(event.target.value)}
-                    onKeyDown={(event) => {
-                        if (event.key === 'Enter') {
-                            cautaProduse()
-                        }
-                    }}
-                    placeholder="Cauta produse..."
-                />
-
-                <button
-                    type="button"
-                    onClick={cautaProduse}
-                >
-                    Cauta
-                </button>
-            </div>
+            <ProductSearch onSearch={cautaProduse} />
         </header>
       
 

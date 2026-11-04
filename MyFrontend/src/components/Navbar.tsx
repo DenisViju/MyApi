@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom'
 import { useCart } from '../context/CartContext'
 import { useAuth } from '../context/AuthContext'
+import { ShoppingCart } from 'lucide-react'
 import './Navbar.css'
 
 function Navbar() {
@@ -26,6 +27,7 @@ function Navbar() {
         >
           <Link to="/">Acasa</Link>
           <Link to="/products">Produse</Link>
+          {user?.role === 'Admin' && <Link to="/admin/products">Administrare</Link>}
         </nav>
 
         <div className="navbar-actions">
@@ -54,7 +56,7 @@ function Navbar() {
           )}
 
           <Link to="/cart" className="navbar-cart">
-            <span aria-hidden="true">🛒</span>
+            <ShoppingCart size={22} strokeWidth={2} />
             <span>Cos</span>
             <span className="navbar-cart-count">
               {numarProduseInCos}

@@ -14,6 +14,7 @@ namespace MyApi.Repository
         Task<Produs> AdaugaProdusAsync(Produs produs, CancellationToken cancellationToken);
         Task<Produs?> ActualizeazaProdusAsync(int id, Produs produsActualizat, CancellationToken cancellationToken);
         Task<bool> StergeProdusAsync(int id, CancellationToken cancellationToken);
+        Task<bool> AreElementeComandaAsync(int produsId, CancellationToken cancellationToken);
         Task<Categorie?> GasesteCategorieAsync(int id, CancellationToken cancellationToken);
         Task<bool> ExistaProdusCuNumeleAsync(string nume, CancellationToken cancellationToken);
         Task<bool> ExistaAltProdusCuNumeleAsync(string nume, int id, CancellationToken cancellationToken);

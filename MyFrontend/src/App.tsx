@@ -18,6 +18,8 @@ import EditAddressPage from './pages/EditAddressPage'
 import OrdersPage from './pages/OrdersPage'
 import OrderDetailsPage from './pages/OrderDetailsPage'
 import ProtectedRoute from './components/ProtectedRoute'
+import AdminRoute from './components/AdminRoute'
+import AdminProductsPage from './pages/AdminProductsPage'
 
 
 function App() {
@@ -42,6 +44,9 @@ function App() {
               <Route path="/addresses/:id/edit" element={<EditAddressPage />} />
               <Route path="/orders" element={<OrdersPage />}/>
               <Route path="/orders/:id" element={<OrderDetailsPage />} />
+            </Route>
+            <Route element={<AdminRoute />}>
+              <Route path="/admin/products" element={<AdminProductsPage />} />
             </Route>
           </Routes>
         </CartProvider>
