@@ -10,9 +10,11 @@ namespace MyApi.Services
     public class ProdusService : IProdusService
     {
         private readonly IProdusRepository repository;
-        public ProdusService(IProdusRepository repository)
+        private readonly IImagineService imagineService;
+        public ProdusService(IProdusRepository repository, IImagineService imagineService   )
         {
             this.repository = repository;
+            this.imagineService = imagineService;
         }
 
         public async Task<Result<PagedResult<ProdusDto>>> ObtineToateProduseleAsync(
@@ -153,19 +155,73 @@ namespace MyApi.Services
                     ResultErrorType.Conflict);
             }
 
-            bool sters;
+            List<string> imaginiMutateInCarantina = new List<string>();
+
+            foreach (var imagine in produs.Imagini)
+            {
+                Result<string> rezultatMutare = imagineService.MutaImagineInCarantina(imagine.ImagineUrl);
+
+                if (!rezultatMutare.Success)
+                {
+                    foreach (string numeFisier in imaginiMutateInCarantina)
+                    {
+                        imagineService.RestaureazaImagineDinCarantina(numeFisier);
+                    }
+
+                    return Result<bool>.Fail(
+                        rezultatMutare.Error!,
+                        rezultatMutare.ErrorType);
+                }
+
+                if (!string.IsNullOrEmpty(rezultatMutare.Data))
+                {
+                    imaginiMutateInCarantina.Add(rezultatMutare.Data);
+                }
+            }
+
             try
             {
-                sters = await repository.StergeProdusAsync(id, cancellationToken);
+                bool sters = await repository.StergeProdusAsync(id, cancellationToken);
+
+                if (!sters)
+                {
+                    foreach (string numeFisier in imaginiMutateInCarantina)
+                    {
+                        imagineService.RestaureazaImagineDinCarantina(numeFisier);
+                    }
+
+                    return Result<bool>.Fail(
+                        "Produsul nu a putut fi sters.",
+                        ResultErrorType.NotFound);
+                }
             }
             catch (DbUpdateException)
             {
+                foreach (string numeFisier in imaginiMutateInCarantina)
+                {
+                    imagineService.RestaureazaImagineDinCarantina(numeFisier);
+                }
+
                 return Result<bool>.Fail(
                     "Produsul nu poate fi sters deoarece este folosit de o comanda.",
                     ResultErrorType.Conflict);
             }
-            
-            return Result<bool>.Ok(sters);  
+            catch
+            {
+                foreach (string numeFisier in imaginiMutateInCarantina)
+                {
+                    imagineService.RestaureazaImagineDinCarantina(numeFisier);
+                }
+
+                throw;
+            }
+
+            foreach (string numeFisier in imaginiMutateInCarantina)
+            {
+                imagineService.StergeImagineDinCarantina(numeFisier);
+            }
+
+            return Result<bool>.Ok(true);
 
         }
         

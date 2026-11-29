@@ -28,6 +28,12 @@ namespace MyApi.Repository
                     Id = p.Id,
                     Nume = p.Nume,
                     Descriere = p.Descriere,
+                    Imagini = p.Imagini.Select(i => new ImagineProdusDto
+                    {
+                        Id = i.Id,
+                        ImagineUrl = i.ImagineUrl,
+                        EstePrincipala = i.EstePrincipala
+                    }).ToList(),
                     Pret = p.Pret,
                     Stoc = p.Stoc,
                     CategorieId = p.CategorieId,
@@ -94,6 +100,7 @@ namespace MyApi.Repository
            
             return await context.Produse
                 .Where(p => produseIds.Contains(p.Id))
+                .Include(p => p.Imagini)
                 .ToListAsync(cancellationToken);
            
         }
@@ -105,6 +112,7 @@ namespace MyApi.Repository
             return await context.Produse
                 .AsNoTracking()
                 .Include(p => p.Categorie)
+                .Include(p => p.Imagini)
                 .FirstOrDefaultAsync(p => p.Id == id, cancellationToken);
         }
         public async Task<Produs?> ObtineProdusTrackingAsync(int id, CancellationToken cancellationToken)

@@ -16,7 +16,8 @@ namespace MyApi.Data
         public DbSet<User> Users { get; set; }
         public DbSet<RefreshToken> RefreshTokens { get; set; }
         public DbSet<Adresa> Adrese {  get; set; }  
-        public DbSet<Comanda> Comenzi {  get; set; }  
+        public DbSet<Comanda> Comenzi {  get; set; }
+        public DbSet<ImagineProdus> ImaginiProduse { get; set; }
         public DbSet<ElementComanda> ElementeComanda { get; set; }
 
         protected override void OnModelCreating(ModelBuilder modelBuilder)
@@ -125,6 +126,29 @@ namespace MyApi.Data
 
            
             });
+
+            modelBuilder.Entity<ImagineProdus>(entity =>
+            {
+                entity.HasKey(i => i.Id);
+
+
+                entity.Property(i => i.ImagineUrl)
+                      .IsRequired()
+                      .HasMaxLength(300);
+
+                entity.Property(i => i.EstePrincipala)
+                      .IsRequired();
+
+                entity.HasOne(i => i.Produs)
+                      .WithMany(p => p.Imagini)
+                      .HasForeignKey(i => i.ProdusId)
+                      .OnDelete(DeleteBehavior.Cascade);
+
+                entity.HasIndex(i => i.ProdusId)
+                      .IsUnique()
+                      .HasFilter("[EstePrincipala] = 1");
+            });
+
             modelBuilder.Entity<ElementComanda>(entity =>
             {
                 entity.HasKey(ci => ci.Id);

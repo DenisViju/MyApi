@@ -1,3 +1,10 @@
+
+export interface ImagineProdus {
+    id: number
+    imagineUrl: string
+    estePrincipala: boolean
+}
+
 export interface Produs {
     id: number
     nume: string | null
@@ -7,6 +14,7 @@ export interface Produs {
     categorieId: number
     numeCategorie: string | null
     rowVersion: string
+    imagini: ImagineProdus[]
 }
 
 export interface ProdusCreate {

@@ -11,6 +11,11 @@ export default defineConfig({
         changeOrigin: true,
         secure: false,
       },
+      '/images': {
+        target: 'https://localhost:7165',
+        changeOrigin: true,
+        secure: false,
+      },
     },
   },
 })

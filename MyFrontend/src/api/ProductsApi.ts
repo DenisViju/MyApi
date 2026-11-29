@@ -1,4 +1,4 @@
-import type { Produs, ProdusCreate, ProdusUpdate } from "../types/Produs"
+import type { Produs, ProdusCreate, ProdusUpdate, ImagineProdus } from "../types/Produs"
 import type { PagedResult } from '../types/PagedResult'
 import type { ProdusFiltru } from '../types/ProdusFiltru'
 import { ApiError } from "./ApiError"
@@ -130,3 +130,110 @@ export async function deleteProduct(
 
 
 
+
+export async function getProductImages(
+    produsId: number
+): Promise<ImagineProdus[]> {
+
+    const response = await fetch(
+        `${API_URL}/api/produse/${produsId}/imagini`
+    )
+
+    if (!response.ok) {
+        const problemDetails = await response.json()
+
+        throw new ApiError(
+            response.status,
+            problemDetails.title ?? 'Imaginile nu au putut fi obtinute'
+        )
+    }
+
+    return response.json()
+}
+
+
+export async function uploadProductImage(
+    produsId: number,
+    imagine: File,
+    accessToken: string
+): Promise<ImagineProdus> {
+
+    const formData = new FormData()
+    formData.append('imagine', imagine)
+
+    const response = await fetch(
+        `${API_URL}/api/produse/${produsId}/imagini`,
+        {
+            method: 'POST',
+            headers: {
+                Authorization: `Bearer ${accessToken}`,
+            },
+            body: formData,
+        }
+    )
+
+    if (!response.ok) {
+        const problemDetails = await response.json()
+
+        throw new ApiError(
+            response.status,
+            problemDetails.title ?? 'Imaginea nu a putut fi incarcata'
+        )
+    }
+
+    return response.json()
+}
+
+
+export async function deleteProductImage(
+    produsId: number,
+    imagineId: number,
+    accessToken: string
+): Promise<void> {
+
+    const response = await fetch(
+        `${API_URL}/api/produse/${produsId}/imagini/${imagineId}`,
+        {
+            method: 'DELETE',
+            headers: {
+                Authorization: `Bearer ${accessToken}`,
+            },
+        }
+    )
+
+    if (!response.ok) {
+        const problemDetails = await response.json()
+
+        throw new ApiError(
+            response.status,
+            problemDetails.title ?? 'Imaginea nu a putut fi stearsa'
+        )
+    }
+}
+
+
+export async function setMainProductImage(
+    produsId: number,
+    imagineId: number,
+    accessToken: string
+): Promise<void> {
+
+    const response = await fetch(
+        `${API_URL}/api/produse/${produsId}/imagini/${imagineId}/principala`,
+        {
+            method: 'PUT',
+            headers: {
+                Authorization: `Bearer ${accessToken}`,
+            },
+        }
+    )
+
+    if (!response.ok) {
+        const problemDetails = await response.json()
+
+        throw new ApiError(
+            response.status,
+            problemDetails.title ?? 'Imaginea principala nu a putut fi setata'
+        )
+    }
+}

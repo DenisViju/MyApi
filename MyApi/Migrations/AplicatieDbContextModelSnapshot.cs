@@ -216,6 +216,34 @@ namespace MyApi.Migrations
                         });
                 });
 
+            modelBuilder.Entity("MyApi.Models.ImagineProdus", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<bool>("EstePrincipala")
+                        .HasColumnType("bit");
+
+                    b.Property<string>("ImagineUrl")
+                        .IsRequired()
+                        .HasMaxLength(300)
+                        .HasColumnType("nvarchar(300)");
+
+                    b.Property<int>("ProdusId")
+                        .HasColumnType("int");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("ProdusId")
+                        .IsUnique()
+                        .HasFilter("[EstePrincipala] = 1");
+
+                    b.ToTable("ImaginiProduse");
+                });
+
             modelBuilder.Entity("MyApi.Models.Produs", b =>
                 {
                     b.Property<int>("Id")
@@ -370,6 +398,17 @@ namespace MyApi.Migrations
                     b.Navigation("Produs");
                 });
 
+            modelBuilder.Entity("MyApi.Models.ImagineProdus", b =>
+                {
+                    b.HasOne("MyApi.Models.Produs", "Produs")
+                        .WithMany("Imagini")
+                        .HasForeignKey("ProdusId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Produs");
+                });
+
             modelBuilder.Entity("MyApi.Models.Produs", b =>
                 {
                     b.HasOne("MyApi.Models.Categorie", "Categorie")
@@ -405,6 +444,8 @@ namespace MyApi.Migrations
             modelBuilder.Entity("MyApi.Models.Produs", b =>
                 {
                     b.Navigation("ElementeComanda");
+
+                    b.Navigation("Imagini");
                 });
 
             modelBuilder.Entity("MyApi.Models.User", b =>

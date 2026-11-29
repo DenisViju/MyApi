@@ -17,6 +17,7 @@
   box-shadow: var(--shadow);
 }
 
+
 .product-card-image {
   height: 280px;
   display: flex;
@@ -26,7 +27,16 @@
   color: #3e3e3e;
   text-decoration: none;
   font-size: 14px;
+  overflow: hidden;
 }
+
+.product-card-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+}
+
 
 .product-card-info {
   padding: 16px;

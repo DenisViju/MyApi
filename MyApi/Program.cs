@@ -22,6 +22,8 @@ builder.Services.AddScoped<ITokenService, TokenService>();
 builder.Services.AddScoped<ICategorieService, CategorieService>();
 builder.Services.AddScoped<IAdresaService, AdresaService>();
 builder.Services.AddScoped<IComandaService, ComandaService>();
+builder.Services.AddScoped<IImagineService, ImagineService>();
+builder.Services.AddScoped<IImagineProdusService, ImagineProdusService>();
 
 builder.Services.AddHostedService<RefreshTokenCleanupService>();
 
@@ -49,6 +51,8 @@ builder.Services.AddScoped<IRefreshTokenRepository, RefreshTokenRepository>();
 builder.Services.AddScoped<ICategorieRepository, CategorieRepository>();
 builder.Services.AddScoped<IAdresaRepository, AdresaRepository>();
 builder.Services.AddScoped<IComandaRepository, ComandaRepository>();
+builder.Services.AddScoped<IImagineProdusRepository, ImagineProdusRepository>();
+
 
 
 
@@ -135,9 +139,10 @@ using (var scope = app.Services.CreateScope())
     var context = scope.ServiceProvider.GetRequiredService<AplicatieDbContext>();
     await context.Database.MigrateAsync();
     await DbSeeder.SeedAsync(
-        context,
-        scope.ServiceProvider.GetRequiredService<IPasswordService>(),
-        builder.Configuration);
+    context,
+    scope.ServiceProvider.GetRequiredService<IPasswordService>(),
+    builder.Configuration,
+    scope.ServiceProvider.GetRequiredService<IWebHostEnvironment>());
 }
 
 // Configure the HTTP request pipeline.
@@ -152,6 +157,8 @@ app.UseMiddleware<ExceptionHandlingMiddleware>();
 app.UseHttpsRedirection();
 
 app.UseCors(MyAllowSpecificOrigins);
+
+app.UseStaticFiles();
 
 app.UseAuthentication();
 app.UseAuthorization();

@@ -4,6 +4,8 @@ import { Link } from "react-router-dom"
 import { useCart } from "../context/CartContext"
 import QuantitySelector from "./QuantitySelector"
 import "./ProductCard.css"
+import { getImagineUrl } from "../utils/getImagineUrl"
+
 
 type ProductCardProps = {
     produs: Produs
@@ -13,25 +15,40 @@ function ProductCard({ produs }: ProductCardProps) {
     const { adaugaProdus } = useCart()
     const [cantitate, setCantitate] = useState(1)
 
+    const imaginePrincipala = produs.imagini?.find(
+        imagine => imagine.estePrincipala
+    ) ?? produs.imagini?.[0]
+
+    const imagineUrl = imaginePrincipala
+        ? getImagineUrl(imaginePrincipala.imagineUrl)
+        : null
     function handleAdaugaInCos() {
         adaugaProdus(produs, cantitate)
         setCantitate(1)
     }
 
     return (
-       <article className="product-card">
+        <article className="product-card">
 
             <Link
                 className="product-card-image"
                 to={`/products/${produs.id}`}
             >
-                <div>
-                    Produs
-                </div>
+                {imagineUrl ? (
+                    <img
+                        src={imagineUrl}
+                        alt={produs.nume ?? "Imagine produs"}
+                        loading="lazy"
+                    />
+                ) : (
+                    <div>
+                        Imagine indisponibila
+                    </div>
+                )}
             </Link>
 
             <div className="product-card-info">
-                
+
                 <p className="product-card-category">
                     {produs.numeCategorie}
                 </p>
@@ -45,8 +62,8 @@ function ProductCard({ produs }: ProductCardProps) {
                 </p>
 
                 <p className="product-card-stock">
-                    {produs.stoc > 0 
-                        ?  `In stoc: ${produs.stoc}`
+                    {produs.stoc > 0
+                        ? `In stoc: ${produs.stoc}`
                         : "Stoc epuizat"}
                 </p>
             </div>
@@ -54,7 +71,7 @@ function ProductCard({ produs }: ProductCardProps) {
             <div className="product-card-actions">
 
                 {produs.stoc > 0 && (
-                    <QuantitySelector 
+                    <QuantitySelector
                         cantitate={cantitate}
                         stoc={produs.stoc}
                         onChange={setCantitate}
@@ -67,14 +84,14 @@ function ProductCard({ produs }: ProductCardProps) {
                     disabled={produs.stoc === 0}
                     className="product-card-button"
                 >
-                    {produs.stoc === 0 
+                    {produs.stoc === 0
                         ? "Stoc epuizat"
                         : "Adauga in cos"}
                 </button>
 
             </div>
 
-       </article>
+        </article>
     )
 }
 

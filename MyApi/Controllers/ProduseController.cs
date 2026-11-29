@@ -14,9 +14,11 @@ namespace MyApi.Controllers
     public class ProduseController : BaseController
     {
         private readonly IProdusService produsService;
-        public ProduseController(IProdusService produsService)
+        private readonly IImagineService imagineService;
+        public ProduseController(IProdusService produsService, IImagineService imagineService)
         {
             this.produsService = produsService;
+            this.imagineService = imagineService;
         }
 
         [HttpGet]
@@ -111,7 +113,7 @@ namespace MyApi.Controllers
             return NoContent(); 
 
         }
-
+        
         [HttpGet("test-eroare")]
         public IActionResult TestEroare()
         {

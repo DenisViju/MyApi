@@ -12,6 +12,9 @@ namespace MyApi.Mappers
                 Id = produs.Id,
                 Nume = produs.Nume,
                 Descriere = produs.Descriere,
+                Imagini = produs.Imagini
+                    .Select(ImagineProdusMapper.ToDto)
+                    .ToList(),
                 Pret = produs.Pret,
                 Stoc = produs.Stoc,
                 CategorieId = produs.CategorieId,
