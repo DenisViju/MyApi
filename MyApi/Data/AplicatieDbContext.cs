@@ -19,6 +19,7 @@ namespace MyApi.Data
         public DbSet<Comanda> Comenzi {  get; set; }
         public DbSet<ImagineProdus> ImaginiProduse { get; set; }
         public DbSet<ElementComanda> ElementeComanda { get; set; }
+        public DbSet<Favorit> Favorite { get; set; }
 
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
@@ -170,6 +171,25 @@ namespace MyApi.Data
                       .WithMany(p => p.ElementeComanda)
                       .HasForeignKey(ci => ci.ProdusId)
                       .OnDelete(DeleteBehavior.Restrict);
+            });
+
+            modelBuilder.Entity<Favorit>(entity =>
+            {
+                entity.HasKey(f => f.Id);
+
+                entity.Property(f => f.DataAdaugarii).HasDefaultValueSql("GETUTCDATE()");
+
+                entity.HasOne(f => f.User)
+                      .WithMany(u => u.Favorite)
+                      .HasForeignKey(f => f.UserId)
+                      .OnDelete(DeleteBehavior.Cascade);
+
+                entity.HasOne(f => f.Produs)
+                      .WithMany()
+                      .HasForeignKey(f => f.ProdusId)
+                      .OnDelete(DeleteBehavior.Cascade);
+
+                entity.HasIndex(f => new { f.UserId, f.ProdusId }).IsUnique();
             });
 
 

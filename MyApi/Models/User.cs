@@ -10,5 +10,6 @@
         public ICollection<RefreshToken> RefreshTokens { get; set; } = [];
         public ICollection<Adresa> Adrese {get; set;} = [];
         public ICollection<Comanda> Comenzi {get; set;} = [];
+        public ICollection<Favorit> Favorite {get; set;} = [];
     }
 }

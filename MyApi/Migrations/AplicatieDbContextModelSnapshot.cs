@@ -216,6 +216,35 @@ namespace MyApi.Migrations
                         });
                 });
 
+            modelBuilder.Entity("MyApi.Models.Favorit", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<DateTime>("DataAdaugarii")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("datetime2")
+                        .HasDefaultValueSql("GETUTCDATE()");
+
+                    b.Property<int>("ProdusId")
+                        .HasColumnType("int");
+
+                    b.Property<int>("UserId")
+                        .HasColumnType("int");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("ProdusId");
+
+                    b.HasIndex("UserId", "ProdusId")
+                        .IsUnique();
+
+                    b.ToTable("Favorite");
+                });
+
             modelBuilder.Entity("MyApi.Models.ImagineProdus", b =>
                 {
                     b.Property<int>("Id")
@@ -398,6 +427,25 @@ namespace MyApi.Migrations
                     b.Navigation("Produs");
                 });
 
+            modelBuilder.Entity("MyApi.Models.Favorit", b =>
+                {
+                    b.HasOne("MyApi.Models.Produs", "Produs")
+                        .WithMany()
+                        .HasForeignKey("ProdusId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("MyApi.Models.User", "User")
+                        .WithMany("Favorite")
+                        .HasForeignKey("UserId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Produs");
+
+                    b.Navigation("User");
+                });
+
             modelBuilder.Entity("MyApi.Models.ImagineProdus", b =>
                 {
                     b.HasOne("MyApi.Models.Produs", "Produs")
@@ -453,6 +501,8 @@ namespace MyApi.Migrations
                     b.Navigation("Adrese");
 
                     b.Navigation("Comenzi");
+
+                    b.Navigation("Favorite");
 
                     b.Navigation("RefreshTokens");
                 });
