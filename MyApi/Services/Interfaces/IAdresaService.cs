@@ -1,7 +1,7 @@
 ﻿using MyApi.Common;
 using MyApi.DTOs.Adresa;
 
-namespace MyApi.Services
+namespace MyApi.Services.Interfaces
 {
     public interface IAdresaService
     {

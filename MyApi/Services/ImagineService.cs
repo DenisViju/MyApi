@@ -1,5 +1,6 @@
 ﻿using MyApi.Common;
 using MyApi.Enums;
+using MyApi.Services.Interfaces;
 using SixLabors.ImageSharp;
 using SixLabors.ImageSharp.PixelFormats;
 

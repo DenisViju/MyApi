@@ -6,7 +6,9 @@ using MyApi.Configuration;
 using MyApi.Data;
 using MyApi.Middleware;
 using MyApi.Repository;
+using MyApi.Repository.Interfaces;
 using MyApi.Services;
+using MyApi.Services.Interfaces;
 using System.Text.Json.Serialization;
 
 
@@ -24,6 +26,7 @@ builder.Services.AddScoped<IAdresaService, AdresaService>();
 builder.Services.AddScoped<IComandaService, ComandaService>();
 builder.Services.AddScoped<IImagineService, ImagineService>();
 builder.Services.AddScoped<IImagineProdusService, ImagineProdusService>();
+builder.Services.AddScoped<IFavoritService, FavoritService>();
 
 builder.Services.AddHostedService<RefreshTokenCleanupService>();
 
@@ -52,7 +55,7 @@ builder.Services.AddScoped<ICategorieRepository, CategorieRepository>();
 builder.Services.AddScoped<IAdresaRepository, AdresaRepository>();
 builder.Services.AddScoped<IComandaRepository, ComandaRepository>();
 builder.Services.AddScoped<IImagineProdusRepository, ImagineProdusRepository>();
-
+builder.Services.AddScoped<IFavoritRepository, FavoritRepository>();
 
 
 

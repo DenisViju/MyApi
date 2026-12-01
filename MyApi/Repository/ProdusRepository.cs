@@ -3,6 +3,7 @@ using MyApi.Common;
 using MyApi.Data;
 using MyApi.DTOs.Produs;
 using MyApi.Models;
+using MyApi.Repository.Interfaces;
 
 
 namespace MyApi.Repository

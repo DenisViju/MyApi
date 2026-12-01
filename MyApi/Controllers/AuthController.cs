@@ -5,7 +5,7 @@ using MyApi.Common;
 using MyApi.Configuration;
 using MyApi.DTOs.User;
 using MyApi.Enums;
-using MyApi.Services;
+using MyApi.Services.Interfaces;
 using System.Security.Claims;
 
 namespace MyApi.Controllers

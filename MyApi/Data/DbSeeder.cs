@@ -2,7 +2,7 @@
 using Microsoft.EntityFrameworkCore;
 using Microsoft.AspNetCore.Hosting;
 using MyApi.Models;
-using MyApi.Services;
+using MyApi.Services.Interfaces;
 
 namespace MyApi.Data
 {

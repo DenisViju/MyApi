@@ -1,7 +1,7 @@
 ﻿using MyApi.Common;
 using MyApi.DTOs.Produs;
 
-namespace MyApi.Services
+namespace MyApi.Services.Interfaces
 {
     public interface IImagineProdusService
     {

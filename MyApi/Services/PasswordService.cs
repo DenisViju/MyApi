@@ -1,4 +1,5 @@
 ﻿using Microsoft.AspNetCore.Identity;
+using MyApi.Services.Interfaces;
 
 namespace MyApi.Services
 {

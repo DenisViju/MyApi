@@ -5,7 +5,8 @@ using MyApi.DTOs.User;
 using MyApi.Enums;
 using MyApi.Mappers;
 using MyApi.Models;
-using MyApi.Repository;
+using MyApi.Repository.Interfaces;
+using MyApi.Services.Interfaces;
 
 namespace MyApi.Services
 {

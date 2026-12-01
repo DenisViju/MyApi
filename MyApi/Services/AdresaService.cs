@@ -1,7 +1,8 @@
-﻿using MyApi.Repository;
-using MyApi.Common;
+﻿using MyApi.Common;
 using MyApi.DTOs.Adresa;
 using MyApi.Models;
+using MyApi.Repository.Interfaces;
+using MyApi.Services.Interfaces;
 
 
 namespace MyApi.Services

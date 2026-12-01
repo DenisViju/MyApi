@@ -3,7 +3,8 @@ using MyApi.Common;
 using MyApi.DTOs.Produs;
 using MyApi.Enums;
 using MyApi.Models;
-using MyApi.Repository;
+using MyApi.Repository.Interfaces;
+using MyApi.Services.Interfaces;
 
 namespace MyApi.Services
 {

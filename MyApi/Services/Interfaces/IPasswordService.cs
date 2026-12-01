@@ -1,5 +1,4 @@
-﻿
-namespace MyApi.Services
+﻿namespace MyApi.Services.Interfaces
 {
     public interface IPasswordService
     {

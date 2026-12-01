@@ -2,6 +2,7 @@
 using Microsoft.EntityFrameworkCore;
 using MyApi.Data;
 using MyApi.Models;
+using MyApi.Repository.Interfaces;
 
 namespace MyApi.Repository
 {

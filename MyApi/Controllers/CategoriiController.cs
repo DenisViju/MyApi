@@ -1,7 +1,7 @@
 ﻿using Microsoft.AspNetCore.Mvc;
 using MyApi.Common;
 using MyApi.DTOs.Categorie;
-using MyApi.Services;
+using MyApi.Services.Interfaces;
 
 namespace MyApi.Controllers
 {

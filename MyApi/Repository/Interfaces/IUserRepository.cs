@@ -1,6 +1,6 @@
 ﻿using MyApi.Models;
 
-namespace MyApi.Repository
+namespace MyApi.Repository.Interfaces
 {
     public interface IUserRepository
     {

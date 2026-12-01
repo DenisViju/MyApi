@@ -1,6 +1,6 @@
 ﻿using MyApi.Common;
 
-namespace MyApi.Services
+namespace MyApi.Services.Interfaces
 {
     public interface IImagineService
     {

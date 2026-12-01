@@ -2,7 +2,7 @@
 using MyApi.DTOs.Categorie;
 
 
-namespace MyApi.Services
+namespace MyApi.Services.Interfaces
 {
     public interface ICategorieService
     {

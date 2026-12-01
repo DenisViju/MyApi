@@ -4,7 +4,7 @@ using MyApi.Common;
 using MyApi.DTOs.Produs;
 using MyApi.Mappers;
 using MyApi.Models;
-using MyApi.Services;
+using MyApi.Services.Interfaces;
 
 
 namespace MyApi.Controllers

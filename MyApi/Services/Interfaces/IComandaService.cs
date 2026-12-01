@@ -2,7 +2,7 @@
 using MyApi.DTOs.Comanda;
 using MyApi.DTOs.Produs;
 
-namespace MyApi.Services
+namespace MyApi.Services.Interfaces
 {
     public interface IComandaService
     {

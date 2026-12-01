@@ -2,7 +2,7 @@
 using MyApi.DTOs.Categorie;
 using MyApi.Models;
 
-namespace MyApi.Repository
+namespace MyApi.Repository.Interfaces
 {
     public interface ICategorieRepository
     {

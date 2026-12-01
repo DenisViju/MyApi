@@ -2,7 +2,7 @@
 using MyApi.Common;
 using MyApi.DTOs.Produs;
 
-namespace MyApi.Repository
+namespace MyApi.Repository.Interfaces
 {
     public interface IProdusRepository
     {
