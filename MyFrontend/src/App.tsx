@@ -2,6 +2,7 @@ import './App.css'
 import { BrowserRouter, Routes, Route } from 'react-router-dom'
 import { CartProvider } from './context/CartContext'
 import { AuthProvider } from './context/AuthContext'
+import { FavoritesProvider } from './context/FavoritesContext'
 
 import HomePage from './pages/HomePage'
 import ProductsPage from './pages/ProductsPage'
@@ -26,30 +27,32 @@ function App() {
   return (
     <BrowserRouter>
       <AuthProvider>
-        <CartProvider>
-          <Navbar />
+        <FavoritesProvider>
+          <CartProvider>
+            <Navbar />
 
-          <Routes>
-            <Route path="/" element = {<HomePage />}></Route>
-            <Route path="/products" element = {<ProductsPage />}></Route>
-            <Route path="/products/:id" element = {<ProductDetailsPage />}></Route>
-            <Route path="/cart" element = {<CartPage />} ></Route>
-            <Route path="/login" element = {<LoginPage />}></Route>
-            <Route path="/register" element = {<RegisterPage />}></Route>
-            <Route element={<ProtectedRoute />}>
-              <Route path="/checkout" element={<CheckoutPage />} />
-              <Route path="/addresses/new" element={<AddAddressPage />} />
-              <Route path="/profile" element={<ProfilePage />} />
-              <Route path="/addresses" element={<AddressesPage />} />
-              <Route path="/addresses/:id/edit" element={<EditAddressPage />} />
-              <Route path="/orders" element={<OrdersPage />}/>
-              <Route path="/orders/:id" element={<OrderDetailsPage />} />
-            </Route>
-            <Route element={<AdminRoute />}>
-              <Route path="/admin/products" element={<AdminProductsPage />} />
-            </Route>
-          </Routes>
-        </CartProvider>
+            <Routes>
+              <Route path="/" element={<HomePage />}></Route>
+              <Route path="/products" element={<ProductsPage />}></Route>
+              <Route path="/products/:id" element={<ProductDetailsPage />}></Route>
+              <Route path="/cart" element={<CartPage />} ></Route>
+              <Route path="/login" element={<LoginPage />}></Route>
+              <Route path="/register" element={<RegisterPage />}></Route>
+              <Route element={<ProtectedRoute />}>
+                <Route path="/checkout" element={<CheckoutPage />} />
+                <Route path="/addresses/new" element={<AddAddressPage />} />
+                <Route path="/profile" element={<ProfilePage />} />
+                <Route path="/addresses" element={<AddressesPage />} />
+                <Route path="/addresses/:id/edit" element={<EditAddressPage />} />
+                <Route path="/orders" element={<OrdersPage />} />
+                <Route path="/orders/:id" element={<OrderDetailsPage />} />
+              </Route>
+              <Route element={<AdminRoute />}>
+                <Route path="/admin/products" element={<AdminProductsPage />} />
+              </Route>
+            </Routes>
+          </CartProvider>
+        </FavoritesProvider>
       </AuthProvider>
     </BrowserRouter>
 
