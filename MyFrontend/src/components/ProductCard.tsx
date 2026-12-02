@@ -5,6 +5,7 @@ import { useCart } from "../context/CartContext"
 import QuantitySelector from "./QuantitySelector"
 import "./ProductCard.css"
 import { getImagineUrl } from "../utils/getImagineUrl"
+import FavoriteButton from "./FavoriteButton"
 
 
 type ProductCardProps = {
@@ -69,6 +70,8 @@ function ProductCard({ produs }: ProductCardProps) {
             </div>
 
             <div className="product-card-actions">
+
+                <FavoriteButton produsId={produs.id} />
 
                 {produs.stoc > 0 && (
                     <QuantitySelector

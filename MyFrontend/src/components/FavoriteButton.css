@@ -1,0 +1,33 @@
+.favorite-button {
+    background: none;
+    border: none;
+    line-height: 1;
+    cursor: pointer;
+    color: #888;
+    padding: 6px;
+    transition: color 0.2s ease, transform 0.2s ease;
+}
+
+.favorite-button:hover:not(:disabled) {
+    color: #e0245e;
+    transform: scale(1.1);
+}
+
+.favorite-button.active {
+    color: #e0245e;
+}
+
+.favorite-button:active:not(:disabled) {
+    transform: scale(0.9);
+}
+
+.favorite-button:focus-visible {
+    outline: 2px solid #e0245e;
+    outline-offset: 3px;
+    border-radius: 4px;
+}
+
+.favorite-button:disabled {
+    opacity: 0.5;
+    cursor: wait;
+}

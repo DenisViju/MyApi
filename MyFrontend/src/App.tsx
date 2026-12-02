@@ -21,6 +21,7 @@ import OrderDetailsPage from './pages/OrderDetailsPage'
 import ProtectedRoute from './components/ProtectedRoute'
 import AdminRoute from './components/AdminRoute'
 import AdminProductsPage from './pages/AdminProductsPage'
+import FavoritesPage from './pages/FavoritesPage'
 
 
 function App() {
@@ -46,6 +47,7 @@ function App() {
                 <Route path="/addresses/:id/edit" element={<EditAddressPage />} />
                 <Route path="/orders" element={<OrdersPage />} />
                 <Route path="/orders/:id" element={<OrderDetailsPage />} />
+                <Route path="/favorites" element={<FavoritesPage />} />
               </Route>
               <Route element={<AdminRoute />}>
                 <Route path="/admin/products" element={<AdminProductsPage />} />

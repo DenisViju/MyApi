@@ -15,19 +15,20 @@ const FavoritesContext = createContext<FavoritesContextType | undefined>(undefin
 export function FavoritesProvider({ children }: { children: ReactNode }) {
     const { accessToken } = useAuth()
     const [favorite, setFavorite] = useState<Favorit[]>([])
-    const [isLoading, setIsLoading] = useState(false)
+    const [tokenIncarcat, setTokenIncarcat] = useState<string | null>(null)
+
+    const isLoading = accessToken !== null && tokenIncarcat !== accessToken
 
     useEffect(() => {
         if (!accessToken) {
             setFavorite([])
-            setIsLoading(false)
+            setTokenIncarcat(null)
             return
         }
 
         let anulat = false
 
         async function incarcaFavorite(token: string) {
-            setIsLoading(true)
             try {
                 const date = await getFavorite(token)
                 if (!anulat) {
@@ -39,7 +40,7 @@ export function FavoritesProvider({ children }: { children: ReactNode }) {
                 }
             } finally {
                 if (!anulat) {
-                    setIsLoading(false)
+                    setTokenIncarcat(token)
                 }
             }
         }

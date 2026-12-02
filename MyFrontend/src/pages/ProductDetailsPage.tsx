@@ -6,6 +6,7 @@ import type { Produs } from '../types/Produs'
 import { useCart } from '../context/CartContext'
 import QuantitySelector from "../components/QuantitySelector"
 import './ProductDetailsPage.css'
+import FavoriteButton from "../components/FavoriteButton"
 
 
 function ProductDetailsPage() {
@@ -118,6 +119,7 @@ function ProductDetailsPage() {
             </div>
 
             <h1>{produs.nume}</h1>
+            <FavoriteButton produsId={produs.id} />
             <p>{produs.descriere}</p>
             <p>Categorie: {produs.numeCategorie}</p>
             <p>Preț: {produs.pret} lei</p>

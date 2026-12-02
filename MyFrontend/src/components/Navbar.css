@@ -57,7 +57,7 @@
   display: flex;
   align-items: center;
   justify-content: flex-end;
-  gap: 20px;
+  gap: 16px;
 
   margin-left: auto;
 }
@@ -244,4 +244,61 @@
   .navbar-cart span:nth-child(2) {
     display: none;
   }
+}
+
+
+/* Favorite  */
+
+.navbar-favorites {
+  position: relative;
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 40px;
+  height: 40px;
+
+  color: var(--text);
+  text-decoration: none;
+
+  transition: color 0.2s ease;
+}
+
+.navbar-favorites svg {
+  transition: transform 0.2s ease;
+}
+
+.navbar-favorites:hover {
+  color: #e0245e;
+}
+
+.navbar-favorites:hover svg {
+  transform: scale(1.08);
+}
+
+.navbar-favorites:active svg {
+  transform: scale(0.94);
+}
+
+.navbar-favorites-count {
+  position: absolute;
+  top: 0;
+  right: 0;
+
+  min-width: 16px;
+  height: 16px;
+  padding: 0 3px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  border-radius: 50%;
+  background: #e0245e;
+  color: #fff;
+
+  font-size: 10px;
+  font-weight: 700;
+  line-height: 1;
 }

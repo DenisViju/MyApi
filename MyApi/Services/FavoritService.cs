@@ -50,8 +50,7 @@ namespace MyApi.Services
                     Enums.ResultErrorType.NotFound);
             }
 
-            favorit.Produs = produs;
-
+            
             try
             {
                 Favorit favoritNou = await repository.AdaugaFavoritAsync(

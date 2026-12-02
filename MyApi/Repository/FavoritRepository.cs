@@ -39,7 +39,11 @@ namespace MyApi.Repository
 
             await context.SaveChangesAsync(cancellationToken);
 
-            return favorit;
+            return await context.Favorite
+                .AsNoTracking()
+                .Include(f => f.Produs)
+                    .ThenInclude(p => p.Imagini)
+                .FirstAsync(f => f.Id == favorit.Id, cancellationToken);
         }
 
         public async Task StergeFavoritAsync(Favorit favorit, CancellationToken cancellationToken)
