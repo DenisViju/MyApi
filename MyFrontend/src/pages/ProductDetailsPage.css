@@ -1,73 +1,281 @@
+/* ---------- Pagina ---------- */
+
+.product-details-page {
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 24px 32px 64px;
+}
+
+.product-details-status {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 40px 32px;
+    color: var(--text-muted);
+}
+
+.product-details-back {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    margin-bottom: 24px;
+    color: var(--text-muted);
+    font-size: 14px;
+    font-weight: 500;
+    text-decoration: none;
+    transition: color 0.2s ease;
+}
+
+.product-details-back:hover {
+    color: var(--text-h);
+}
+
+/* ---------- Layout pe doua coloane ---------- */
+
+.product-details {
+    display: grid;
+    grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+    gap: 56px;
+    align-items: start;
+}
+
+/* ---------- Galerie ---------- */
+
 .product-details-gallery {
     display: flex;
-    flex-direction: column;
-    gap: 12px;
-    width: 100%;
-    max-width: 500px;
-    margin: 20px 0;
-}
-
-.product-details-main-image {
-    width: 100%;
-    height: 400px;
-    object-fit: contain;
-    background: #f5f5f5;
-    border: 1px solid var(--border);
-    border-radius: 12px;
-}
-
-.product-details-no-image {
-    width: 100%;
-    height: 400px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    background: #f5f5f5;
-    border: 1px solid var(--border);
-    border-radius: 12px;
-    color: #777;
+    align-items: flex-start;
+    gap: 16px;
 }
 
 .product-details-thumbnails {
     display: flex;
+    flex-direction: column;
     gap: 10px;
-    flex-wrap: wrap;
+    flex-shrink: 0;
 }
 
 .product-details-thumbnail {
-    width: 75px;
-    height: 75px;
-    padding: 4px;
+    width: 72px;
+    height: 90px;
+    padding: 0;
     border: 1px solid var(--border);
-    border-radius: 8px;
-    background: white;
+    border-radius: var(--radius-sm);
+    background: var(--bg);
     cursor: pointer;
     overflow: hidden;
+    flex-shrink: 0;
     transition: border-color 0.2s ease;
 }
 
 .product-details-thumbnail:hover {
-    border-color: var(--primary);
+    border-color: var(--border-dark);
 }
 
 .product-details-thumbnail.active {
-    border: 2px solid var(--primary);
+    border-color: var(--text-h);
+    box-shadow: 0 0 0 1px var(--text-h);
 }
 
 .product-details-thumbnail img {
     width: 100%;
     height: 100%;
     object-fit: contain;
-    display: block;
+}
+
+.product-details-main-image-button {
+    flex: 1;
+    min-width: 0;
+    padding: 0;
+    overflow: hidden;
+    border-radius: var(--radius-md);
+    background: none;
+    cursor: zoom-in;
+}
+
+.product-details-main-image {
+    width: 100%;
+    height: auto;
+    max-height: 640px;
+    object-fit: contain;
+}
+
+.product-details-no-image {
+    flex: 1;
+    min-width: 0;
+    aspect-ratio: 4 / 5;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: var(--radius-md);
+    background: var(--surface);
+    color: var(--text-light);
+    font-size: 14px;
+}
+
+/* ---------- Panoul cu informatii ---------- */
+
+.product-details-info {
+    position: sticky;
+    top: 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.product-details-category {
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+}
+
+.product-details-title-row {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+.product-details-name {
+    font-size: 32px;
+    font-weight: 700;
+    line-height: 1.15;
+    letter-spacing: -0.5px;
+    color: var(--text-h);
+}
+
+.product-details-price {
+    font-size: 24px;
+    font-weight: 700;
+    color: var(--text-h);
+}
+
+/* ---------- Stoc ---------- */
+
+.product-details-stock {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 14px;
+    color: var(--text);
+}
+
+.product-details-stock-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #2e9e5b;
+}
+
+.product-details-stock.stock-low .product-details-stock-dot {
+    background: #d98a00;
+}
+
+.product-details-stock.stock-out .product-details-stock-dot {
+    background: #c62828;
+}
+
+/* ---------- Cumparare ---------- */
+
+.product-details-buy {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-top: 8px;
+}
+
+.product-details-buy .quantity-selector {
+    height: 48px;
+}
+
+.product-details-add-button {
+    flex: 1;
+    min-height: 48px;
+    padding: 0 24px;
+    border-radius: var(--radius-sm);
+    background: var(--accent);
+    color: var(--bg);
+    font-weight: 600;
+    cursor: pointer;
+    transition:
+        background-color 0.2s ease,
+        transform 0.1s ease;
+}
+
+.product-details-add-button:hover:not(:disabled) {
+    background: var(--accent-hover);
+}
+
+.product-details-add-button:active:not(:disabled) {
+    transform: scale(0.98);
+}
+
+.product-details-add-button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+/* ---------- Descriere ---------- */
+
+.product-details-description {
+    margin-top: 16px;
+    padding-top: 24px;
+    border-top: 1px solid var(--border);
+}
+
+.product-details-description h2 {
+    margin-bottom: 12px;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--text-h);
+}
+
+.product-details-description p {
+    font-size: 15px;
+    line-height: 1.7;
+    color: var(--text);
+    white-space: pre-line;
+}
+
+/* ---------- Responsive ---------- */
+
+@media (max-width: 900px) {
+    .product-details {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 32px;
+    }
+
+    .product-details-info {
+        position: static;
+    }
 }
 
 @media (max-width: 600px) {
+    .product-details-page {
+        padding: 16px 16px 48px;
+    }
+
     .product-details-gallery {
-        max-width: 100%;
+        flex-direction: column-reverse;
+        align-items: stretch;
+    }
+
+    .product-details-thumbnails {
+        background: var(--bg);
+        flex-direction: row;
+        overflow-x: auto;
     }
 
     .product-details-main-image,
     .product-details-no-image {
-        height: 300px;
+        flex: none;
+        width: 100%;
+    }
+
+    .product-details-name {
+        font-size: 26px;
     }
 }
