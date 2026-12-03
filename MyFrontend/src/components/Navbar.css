@@ -70,20 +70,6 @@
   gap: 12px;
 }
 
-.navbar-profile {
-  color: var(--text);
-  text-decoration: none;
-
-  font-size: 14px;
-  font-weight: 600;
-
-  transition: color 0.2s ease;
-}
-
-.navbar-profile:hover {
-  color: var(--text-h);
-}
-
 .navbar-greeting {
   color: var(--text-muted);
   font-size: 14px;
@@ -224,13 +210,9 @@
     gap: 8px;
   }
 
-  .navbar-profile {
-    font-size: 0;
-  }
-
-  .navbar-profile::before {
-    content: 'Cont';
-    font-size: 14px;
+  .navbar-icon-link {
+    width: 36px;
+    height: 36px;
   }
 
   .navbar-logout {
@@ -247,9 +229,9 @@
 }
 
 
-/* Favorite  */
+/* Iconite (favorite, profil) */
 
-.navbar-favorites {
+.navbar-icon-link {
   position: relative;
 
   display: inline-flex;
@@ -265,40 +247,24 @@
   transition: color 0.2s ease;
 }
 
-.navbar-favorites svg {
+.navbar-icon-link svg {
   transition: transform 0.2s ease;
 }
 
-.navbar-favorites:hover {
-  color: #e0245e;
+.navbar-icon-link:hover {
+  color: var(--text-h);
 }
 
-.navbar-favorites:hover svg {
+.navbar-icon-link:hover svg {
   transform: scale(1.08);
 }
 
-.navbar-favorites:active svg {
+.navbar-icon-link:active svg {
   transform: scale(0.94);
 }
 
-.navbar-favorites-count {
-  position: absolute;
-  top: 0;
-  right: 0;
+/* Favorite: accent roz */
 
-  min-width: 16px;
-  height: 16px;
-  padding: 0 3px;
-
-  display: flex;
-  align-items: center;
-  justify-content: center;
-
-  border-radius: 50%;
-  background: #e0245e;
-  color: #fff;
-
-  font-size: 10px;
-  font-weight: 700;
-  line-height: 1;
+.navbar-favorites:hover {
+  color: #e0245e;
 }
