@@ -1,0 +1,159 @@
+/* ---------- Pagina ---------- */
+
+.profile-page {
+    width: 100%;
+    max-width: 760px;
+    margin: 0 auto;
+    padding: 40px 32px 64px;
+}
+
+.profile-title {
+    font-size: 32px;
+    font-weight: 700;
+    line-height: 1.1;
+    letter-spacing: -0.5px;
+    color: var(--text-h);
+}
+
+/* ---------- Cardul utilizatorului ---------- */
+
+.profile-card {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    margin-top: 32px;
+    padding: 24px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    background: var(--bg);
+}
+
+.profile-avatar {
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 64px;
+    height: 64px;
+    border-radius: 50%;
+    background: var(--accent);
+    color: var(--bg);
+    font-size: 26px;
+    font-weight: 700;
+}
+
+.profile-name {
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--text-h);
+}
+
+.profile-role {
+    display: inline-block;
+    margin-top: 6px;
+    padding: 2px 10px;
+    border-radius: 999px;
+    background: var(--surface);
+    color: var(--text-muted);
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+}
+
+/* ---------- Lista de optiuni ---------- */
+
+.profile-options {
+    margin: 24px 0 0;
+    padding: 0;
+    list-style: none;
+    overflow: hidden;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+}
+
+.profile-options li+li {
+    border-top: 1px solid var(--border);
+}
+
+.profile-option {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 20px 24px;
+    color: var(--text);
+    text-decoration: none;
+    transition: background-color 0.2s ease;
+}
+
+.profile-option:hover {
+    background: var(--surface);
+}
+
+.profile-option-icon {
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    border-radius: var(--radius-md);
+    background: var(--surface);
+    color: var(--text-h);
+    transition: background-color 0.2s ease;
+}
+
+.profile-option:hover .profile-option-icon {
+    background: var(--bg);
+}
+
+.profile-option-text {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.profile-option-title {
+    font-size: 16px;
+    font-weight: 600;
+    color: var(--text-h);
+}
+
+.profile-option-description {
+    font-size: 14px;
+    color: var(--text-muted);
+}
+
+.profile-option-arrow {
+    flex-shrink: 0;
+    color: var(--text-light);
+    transition:
+        transform 0.2s ease,
+        color 0.2s ease;
+}
+
+.profile-option:hover .profile-option-arrow {
+    color: var(--text-h);
+    transform: translateX(3px);
+}
+
+/* ---------- Mobil ---------- */
+
+@media (max-width: 600px) {
+    .profile-page {
+        padding: 24px 16px 48px;
+    }
+
+    .profile-title {
+        font-size: 26px;
+    }
+
+    .profile-card {
+        padding: 20px;
+    }
+
+    .profile-option {
+        padding: 16px;
+    }
+}
