@@ -5,24 +5,29 @@ import { useParams, Link } from "react-router-dom";
 import { getOrder } from "../api/OrdersApi";
 import { formateazaDataComanda } from "../utils/ComandaUtils";
 import CancelOrderButton from "../components/CancelOrderButton";
+import { ArrowLeft } from "lucide-react"
+import { formateazaPret } from "../utils/formateazaPret"
+import OrderStatusBadge from "../components/OrderStatusBadge"
+import "./OrderDetailsPage.css"
+
 
 function OrderDetailsPage() {
-    const {accessToken} = useAuth()
-    
-    const { id } = useParams<{id: string}>()
+    const { accessToken } = useAuth()
+
+    const { id } = useParams<{ id: string }>()
     const [order, setOrder] = useState<Comanda | null>(null)
-    const [isLoading, setIsLoading] = useState(false)
+    const [isLoading, setIsLoading] = useState(true)
     const [error, setError] = useState<string | null>(null)
 
     useEffect(() => {
         async function loadOrder() {
-            if(!accessToken) {
+            if (!accessToken) {
                 setError('Nu esti autentificat')
                 setIsLoading(false)
                 return
             }
 
-            if(!id) {
+            if (!id) {
                 setError('ID-ul comenzii lipseste')
                 setIsLoading(false)
                 return
@@ -30,11 +35,11 @@ function OrderDetailsPage() {
 
             const idComanda = Number(id)
 
-            if(Number.isNaN(idComanda)) {
+            if (Number.isNaN(idComanda)) {
                 setError('ID-ul comenzii este invalid')
                 setIsLoading(false)
                 return
-            } 
+            }
 
             try {
                 setIsLoading(true)
@@ -42,8 +47,8 @@ function OrderDetailsPage() {
 
                 const comandaIncarcata = await getOrder(idComanda, accessToken)
                 setOrder(comandaIncarcata)
-            } catch(error: unknown) {
-                if(error instanceof Error) {
+            } catch (error: unknown) {
+                if (error instanceof Error) {
                     setError(error.message)
                 } else {
                     setError('A aparut o eroare necunoscuta')
@@ -54,63 +59,107 @@ function OrderDetailsPage() {
         }
 
         loadOrder()
-    } ,[accessToken, id])
+    }, [accessToken, id])
 
 
-    if(isLoading) {
-        return(
-            <p>Comanda se incarca..</p>
+    if (isLoading) {
+        return <p className="order-page-status">Comanda se incarca...</p>
+    }
+
+    if (!order) {
+        return (
+            <p className="order-page-status">
+                {error ?? "Comanda nu a fost gasita"}
+            </p>
         )
     }
 
-    if(!order) {
-        return <p>Comanda nu a fost gasita</p>
-    }
+    return (
+        <main className="order-page">
+            <Link to="/orders" className="order-back">
+                <ArrowLeft size={18} />
+                Inapoi la comenzi
+            </Link>
 
-    return( 
-        <div>
-            <h1>Detalii comanda</h1>
-            
-            <div>
-                <h2>Comanda {order.status}</h2>
-                <p>Numar comanda: #{order.id}</p>
-                <p>Data: {formateazaDataComanda(order.dataCrearii)}</p>
-                <p>Total comanda: {order.total} lei</p>
-            </div>
-                        
-            <div>
-                <h2>Produse comandate:</h2>
-                <ul>
-                    {order.elementeComanda.map((elementComanda) => (
-                        <li key={elementComanda.id}>
-                            <p>Produs: {elementComanda.numeProdus}</p>
-                            <p>Cantitate: {elementComanda.cantitate}</p>
-                            <p>Preț unitar: {elementComanda.pretUnitar} lei</p>
-                        </li>
-                    ))}
-                </ul>
-            </div>
+            <header className="order-header">
+                <div>
+                    <h1 className="order-title">Comanda #{order.id}</h1>
+                    <p className="order-date">
+                        Plasata la {formateazaDataComanda(order.dataCrearii)}
+                    </p>
+                </div>
 
-            <div>
-                <h2>Adresa de livrare</h2>
-                <p><strong>Destinatar:</strong> {order.numeDestinatar}</p>
-                <p><strong>Telefon:</strong> {order.telefonDestinatar}</p>
-                <p><strong>Adresa:</strong> {order.strada}, {order.oras}, {order.judet}, {order.codPostal}, {order.tara}</p>
-            </div>
-           
-            <div>
-                <CancelOrderButton
-                order={order}
-                onCancelled={(comandaAnulata) => setOrder(comandaAnulata)}
-                />
-            </div>
-            
-            
-            
-            <Link to="/orders">Inapoi la comenzi</Link>
-            {error && <p>{error}</p>}
-        </div>
+                <OrderStatusBadge status={order.status} />
+            </header>
 
+            <div className="order-layout">
+                <section>
+                    <h2 className="order-section-title">Produse comandate</h2>
+
+                    <ul className="order-items">
+                        {order.elementeComanda.map((elementComanda) => (
+                            <li key={elementComanda.id} className="order-item">
+                                <div>
+                                    <Link
+                                        to={`/products/${elementComanda.produsId}`}
+                                        className="order-item-name"
+                                    >
+                                        {elementComanda.numeProdus}
+                                    </Link>
+                                    <p className="order-item-meta">
+                                        {elementComanda.cantitate} ×{" "}
+                                        {formateazaPret(elementComanda.pretUnitar)}
+                                    </p>
+                                </div>
+
+                                <p className="order-item-total">
+                                    {formateazaPret(
+                                        elementComanda.cantitate * elementComanda.pretUnitar
+                                    )}
+                                </p>
+                            </li>
+                        ))}
+                    </ul>
+                </section>
+
+                <aside className="order-side">
+                    <section className="order-box">
+                        <h2 className="order-section-title">Sumar</h2>
+                        <div className="order-total-row">
+                            <span>Total comanda</span>
+                            <strong>{formateazaPret(order.total)}</strong>
+                        </div>
+                    </section>
+
+                    <section className="order-box">
+                        <h2 className="order-section-title">Adresa de livrare</h2>
+
+                        <dl className="order-delivery">
+                            <div>
+                                <dt>Destinatar</dt>
+                                <dd>{order.numeDestinatar}</dd>
+                            </div>
+                            <div>
+                                <dt>Telefon</dt>
+                                <dd>{order.telefonDestinatar}</dd>
+                            </div>
+                            <div>
+                                <dt>Adresa</dt>
+                                <dd>
+                                    {order.strada}, {order.oras}, {order.judet},{" "}
+                                    {order.codPostal}, {order.tara}
+                                </dd>
+                            </div>
+                        </dl>
+                    </section>
+
+                    <CancelOrderButton
+                        order={order}
+                        onCancelled={(comandaAnulata) => setOrder(comandaAnulata)}
+                    />
+                </aside>
+            </div>
+        </main>
     )
 }
 

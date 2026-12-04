@@ -3,6 +3,7 @@ import { useAuth } from "../context/AuthContext";
 import { cancelOrder } from "../api/OrdersApi";
 import type { Comanda } from "../types/Comanda";
 import { comandaPoateFiAnulata } from "../utils/ComandaUtils";
+import "./CancelOrderButton.css"
 
 type Props = {
     order: Comanda;
@@ -54,20 +55,23 @@ function CancelOrderButton({ order, onCancelled }: Props) {
     }
 
     return (
-        <div>
+        <div className="order-cancel">
             <button
                 type="button"
+                className="order-cancel-button"
                 onClick={handleAnuleaza}
                 disabled={isCancelling}
             >
-                {isCancelling
-                    ? "Se anuleaza.."
-                    : "Anuleaza comanda"}
+                {isCancelling ? "Se anuleaza..." : "Anuleaza comanda"}
             </button>
 
-            {error && <p>{error}</p>}
+            {error && (
+                <p className="order-cancel-error" role="alert">
+                    {error}
+                </p>
+            )}
         </div>
-    );
+    )
 }
 
 export default CancelOrderButton;

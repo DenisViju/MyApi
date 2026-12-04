@@ -1,19 +1,22 @@
-import { getOrders } from "../api/OrdersApi";
-import { useAuth } from "../context/AuthContext";
-import { useState, useEffect } from "react";
-import type { Comanda } from "../types/Comanda";
-import OrderDetails from "../components/OrderDetails";
+import { getOrders } from "../api/OrdersApi"
+import { useAuth } from "../context/AuthContext"
+import { useState, useEffect } from "react"
+import { Link } from "react-router-dom"
+import { Package } from "lucide-react"
+import type { Comanda } from "../types/Comanda"
+import OrderDetails from "../components/OrderDetails"
+import "./OrdersPage.css"
 
 function OrdersPage() {
-    const {accessToken} = useAuth()
+    const { accessToken } = useAuth()
     const [orders, setOrders] = useState<Comanda[]>([])
-    const [isLoading, setIsLoading] = useState(false)
+    const [isLoading, setIsLoading] = useState(true)
     const [error, setError] = useState<string | null>(null)
 
     useEffect(() => {
         async function loadOrders() {
-            if(!accessToken) {
-                setError('Nu esti autentificat')
+            if (!accessToken) {
+                setError("Nu esti autentificat")
                 setIsLoading(false)
                 return
             }
@@ -23,51 +26,65 @@ function OrdersPage() {
                 setError(null)
                 const comenziIncarcate = await getOrders(accessToken)
                 setOrders(comenziIncarcate)
-            } catch(error: unknown){
-                if(error instanceof Error) {
+            } catch (error: unknown) {
+                if (error instanceof Error) {
                     setError(error.message)
                 } else {
-                    setError('A aparut o eroare necunoscuta')
+                    setError("A aparut o eroare necunoscuta")
                 }
             } finally {
                 setIsLoading(false)
             }
-        } 
+        }
         loadOrders()
     }, [accessToken])
 
-    if(isLoading)  {
-        return(
-            <p>Se incarca comenzile..</p>
-        )
+    if (isLoading) {
+        return <p className="orders-status">Se incarca comenzile...</p>
     }
 
-    return(
-        <div>
-            <h1>Comenzile mele</h1>
+    return (
+        <main className="orders-page">
+            <h1 className="orders-title">Comenzile mele</h1>
 
-            {orders.length === 0 ? (
-                <p>Nu ai comenzi</p>
-            ) : (
-                orders.map((order) => (
-                    <OrderDetails 
-                        key={order.id}
-                        order={order}
-                        onCancelled={(comandaAnulata) => {
-                            setOrders((orders) => 
-                                orders.map((o) => 
-                                    o.id === comandaAnulata.id
-                                    ? comandaAnulata
-                                    : o
-                                )
-                            )
-                        }}
-                    />
-                ))
+            {error && (
+                <p className="orders-error" role="alert">
+                    {error}
+                </p>
             )}
 
-            {error && <p>{error}</p>}
-        </div>
+            {!error && orders.length === 0 && (
+                <div className="orders-empty">
+                    <Package size={48} strokeWidth={1.4} />
+                    <h2>Nu ai nicio comanda</h2>
+                    <p>Comenzile tale vor aparea aici.</p>
+                    <Link to="/products" className="orders-button">
+                        Vezi produsele
+                    </Link>
+                </div>
+            )}
+
+            {orders.length > 0 && (
+                <ul className="orders-list">
+                    {orders.map((order) => (
+                        <li key={order.id}>
+                            <OrderDetails
+                                order={order}
+                                onCancelled={(comandaAnulata) => {
+                                    setOrders((orders) =>
+                                        orders.map((o) =>
+                                            o.id === comandaAnulata.id
+                                                ? comandaAnulata
+                                                : o
+                                        )
+                                    )
+                                }}
+                            />
+                        </li>
+                    ))}
+                </ul>
+            )}
+        </main>
     )
 }
 

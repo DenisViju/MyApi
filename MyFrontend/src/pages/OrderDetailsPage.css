@@ -1,0 +1,190 @@
+.order-page {
+    width: 100%;
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 24px 32px 64px;
+}
+
+.order-page-status {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 40px 32px;
+    color: var(--text-muted);
+}
+
+.order-back {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    margin-bottom: 24px;
+    color: var(--text-muted);
+    font-size: 14px;
+    font-weight: 500;
+    text-decoration: none;
+    transition: color 0.2s ease;
+}
+
+.order-back:hover {
+    color: var(--text-h);
+}
+
+.order-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 16px;
+}
+
+.order-title {
+    font-size: 32px;
+    font-weight: 700;
+    line-height: 1.1;
+    letter-spacing: -0.5px;
+    color: var(--text-h);
+}
+
+.order-date {
+    margin-top: 6px;
+    font-size: 14px;
+    color: var(--text-muted);
+}
+
+.order-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 340px;
+    gap: 40px;
+    align-items: start;
+    margin-top: 32px;
+}
+
+.order-section-title {
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--text-h);
+}
+
+/* ---------- Produse ---------- */
+
+.order-items {
+    margin: 16px 0 0;
+    padding: 0;
+    list-style: none;
+    border-top: 1px solid var(--border);
+}
+
+.order-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 18px 0;
+    border-bottom: 1px solid var(--border);
+}
+
+.order-item-name {
+    color: var(--text-h);
+    font-size: 16px;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.order-item-name:hover {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+.order-item-meta {
+    margin-top: 4px;
+    font-size: 14px;
+    color: var(--text-muted);
+}
+
+.order-item-total {
+    font-size: 16px;
+    font-weight: 700;
+    white-space: nowrap;
+    color: var(--text-h);
+}
+
+/* ---------- Coloana din dreapta ---------- */
+
+.order-side {
+    position: sticky;
+    top: 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.order-box {
+    padding: 24px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    background: var(--bg);
+}
+
+.order-total-row {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    margin-top: 16px;
+    font-size: 16px;
+    font-weight: 600;
+    color: var(--text-h);
+}
+
+.order-total-row strong {
+    font-size: 24px;
+}
+
+.order-delivery {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    margin: 16px 0 0;
+}
+
+.order-delivery dt {
+    font-size: 12px;
+    color: var(--text-muted);
+}
+
+.order-delivery dd {
+    margin: 2px 0 0;
+    font-size: 15px;
+    color: var(--text);
+}
+
+.order-side .order-cancel {
+    align-items: stretch;
+}
+
+.order-side .order-cancel-button {
+    width: 100%;
+    min-height: 48px;
+}
+
+/* ---------- Responsive ---------- */
+
+@media (max-width: 900px) {
+    .order-layout {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 32px;
+    }
+
+    .order-side {
+        position: static;
+    }
+}
+
+@media (max-width: 600px) {
+    .order-page {
+        padding: 16px 16px 48px;
+    }
+
+    .order-title {
+        font-size: 26px;
+    }
+}

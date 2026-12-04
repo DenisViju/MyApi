@@ -1,0 +1,71 @@
+.order-card {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    padding: 24px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    background: var(--bg);
+}
+
+.order-card-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+.order-card-title {
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--text-h);
+}
+
+.order-card-date {
+    margin-top: 4px;
+    font-size: 14px;
+    color: var(--text-muted);
+}
+
+.order-card-body {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 12px;
+    padding-top: 16px;
+    border-top: 1px solid var(--border);
+}
+
+.order-card-items {
+    font-size: 14px;
+    color: var(--text-muted);
+}
+
+.order-card-total {
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--text-h);
+}
+
+.order-card-footer {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+.order-card-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    min-height: 40px;
+    color: var(--text-h);
+    font-size: 14px;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.order-card-link:hover {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
